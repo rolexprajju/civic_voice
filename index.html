@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c35">
+  <title>CivicVoice AI | Public Issue Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="loginView" class="login-shell">
+    <section class="login-brand">
+      <div class="brand-mark">CV</div>
+      <p class="eyebrow">SMART CITY • CITIZEN SERVICES</p>
+      <h1>Your voice.<br><span>Better cities.</span></h1>
+      <p class="muted-light">A shared space to report public issues, coordinate action and make neighbourhoods better.</p>
+      <div class="login-highlights">
+        <div><strong>01</strong><span>Report an issue</span></div>
+        <div><strong>02</strong><span>Track progress</span></div>
+        <div><strong>03</strong><span>See action taken</span></div>
+      </div>
+    </section>
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="brand-inline"><div class="brand-mark small">CV</div><strong>CivicVoice <span>AI</span></strong></div>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your portal</h2>
+        <p class="muted">Choose a demo role and enter its credentials.</p>
+        <form id="loginForm">
+          <label for="roleSelect">Portal</label>
+          <select id="roleSelect">
+            <option value="citizen">Citizen portal</option>
+            <option value="admin">Administrator portal</option>
+            <option value="department">Department portal</option>
+          </select>
+          <label for="loginName">Username</label>
+          <input id="loginName" autocomplete="username" placeholder="Enter username" required>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
+          <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="demo-box">
+          <strong>Demo credentials</strong>
+          <p><b>Citizen:</b> citizen / citizen123</p>
+          <p><b>Admin:</b> admin / admin123</p>
+          <p><b>Department:</b> dept / dept123 (all departments demo)</p>
+          <p><b>Team accounts:</b> roads / roads123 • sanitation / sanitation123 • water / water123</p>
+          <p><b>Other teams:</b> electricity / electricity123 • drainage / drainage123 • parks / parks123</p>
+          <button class="text-button" id="fillDemo" type="button">Fill selected role credentials</button>
+        </div>
+        <p class="tiny-note">Prototype only: accounts and data are stored in this browser, not on a secure server.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark">CV</div><div><strong>CivicVoice <span>AI</span></strong><small>PUBLIC ISSUE DESK</small></div></div>
+      <div class="side-user"><div class="avatar" id="userAvatar">C</div><div><strong id="sideUserName">Citizen</strong><small id="sideUserRole">Citizen portal</small></div></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav id="mainNav" class="main-nav"></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Community first</strong><p>Every clear report helps the right team take action.</p></div>
+        <button id="logoutBtn" class="logout-btn">↪ <span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn mobile-menu" aria-label="Toggle menu">☰</button>
+        <div><p class="eyebrow" id="topEyebrow">CITIZEN WORKSPACE</p><h2 id="pageTitle">Overview</h2></div>
+        <div class="top-actions">
+          <select id="languageSelect" aria-label="Choose language" class="language-select">
+            <option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option>
+          </select>
+          <button id="notificationBtn" class="icon-btn notification-btn" aria-label="Notifications">♢<span id="notificationCount" class="notification-count">0</span></button>
+          <span class="live-dot"></span><span class="top-date" id="todayLabel"></span><div class="top-avatar" id="topAvatar">C</div>
+        </div>
+      </header>
+      <div class="content" id="pageContent"></div>
+      <footer class="app-footer">CivicVoice AI <span>•</span> Hackathon demonstration prototype</footer>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
